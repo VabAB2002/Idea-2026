@@ -1,0 +1,1 @@
+"""Parquet Writer Lambda package."""

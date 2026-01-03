@@ -1,0 +1,243 @@
+{
+ "Description": "EDGAR Pipeline - SQS queues for filing processing",
+ "Resources": {
+  "DeadLetterQueue9F481546": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "ContentBasedDeduplication": true,
+    "FifoQueue": true,
+    "MessageRetentionPeriod": 1209600,
+    "QueueName": "edgar-dlq.fifo",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VisibilityTimeout": 300
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "EdgarQueueStack/DeadLetterQueue/Resource"
+   }
+  },
+  "PriorityFilingsQueueB8E36C3E": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "ContentBasedDeduplication": false,
+    "FifoQueue": true,
+    "MessageRetentionPeriod": 1209600,
+    "QueueName": "edgar-priority-filings.fifo",
+    "RedrivePolicy": {
+     "deadLetterTargetArn": {
+      "Fn::GetAtt": [
+       "DeadLetterQueue9F481546",
+       "Arn"
+      ]
+     },
+     "maxReceiveCount": 3
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VisibilityTimeout": 900
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "EdgarQueueStack/PriorityFilingsQueue/Resource"
+   }
+  },
+  "StandardFilingsQueue48537FD1": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "ContentBasedDeduplication": false,
+    "FifoQueue": true,
+    "MessageRetentionPeriod": 1209600,
+    "QueueName": "edgar-standard-filings.fifo",
+    "RedrivePolicy": {
+     "deadLetterTargetArn": {
+      "Fn::GetAtt": [
+       "DeadLetterQueue9F481546",
+       "Arn"
+      ]
+     },
+     "maxReceiveCount": 3
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VisibilityTimeout": 1800
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "EdgarQueueStack/StandardFilingsQueue/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/zPSMzI21jNQTCwv1k1OydbNyUzSqw4uSUzO1kksL44vLizWqw4sTS1N1XFOywMzakEs/9KSgtKSWp2AypKM/Dx9Yz1DQz1DQ8Ws4sxM3aLSvJLM3FS9IAgNAI4LhpxiAAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarQueueStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "PriorityQueueUrl": {
+   "Value": {
+    "Ref": "PriorityFilingsQueueB8E36C3E"
+   }
+  },
+  "PriorityQueueArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "PriorityFilingsQueueB8E36C3E",
+     "Arn"
+    ]
+   }
+  },
+  "StandardQueueUrl": {
+   "Value": {
+    "Ref": "StandardFilingsQueue48537FD1"
+   }
+  },
+  "StandardQueueArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "StandardFilingsQueue48537FD1",
+     "Arn"
+    ]
+   }
+  },
+  "DlqUrl": {
+   "Value": {
+    "Ref": "DeadLetterQueue9F481546"
+   }
+  },
+  "DlqArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DeadLetterQueue9F481546",
+     "Arn"
+    ]
+   }
+  },
+  "ExportsOutputFnGetAttPriorityFilingsQueueB8E36C3EArnFFAE76CF": {
+   "Value": {
+    "Fn::GetAtt": [
+     "PriorityFilingsQueueB8E36C3E",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarQueueStack:ExportsOutputFnGetAttPriorityFilingsQueueB8E36C3EArnFFAE76CF"
+   }
+  },
+  "ExportsOutputFnGetAttStandardFilingsQueue48537FD1ArnD1CB87B7": {
+   "Value": {
+    "Fn::GetAtt": [
+     "StandardFilingsQueue48537FD1",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarQueueStack:ExportsOutputFnGetAttStandardFilingsQueue48537FD1ArnD1CB87B7"
+   }
+  },
+  "ExportsOutputFnGetAttDeadLetterQueue9F481546ArnC8EFA2F7": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DeadLetterQueue9F481546",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarQueueStack:ExportsOutputFnGetAttDeadLetterQueue9F481546ArnC8EFA2F7"
+   }
+  },
+  "ExportsOutputRefPriorityFilingsQueueB8E36C3EBB712DD7": {
+   "Value": {
+    "Ref": "PriorityFilingsQueueB8E36C3E"
+   },
+   "Export": {
+    "Name": "EdgarQueueStack:ExportsOutputRefPriorityFilingsQueueB8E36C3EBB712DD7"
+   }
+  },
+  "ExportsOutputRefStandardFilingsQueue48537FD18295F6FE": {
+   "Value": {
+    "Ref": "StandardFilingsQueue48537FD1"
+   },
+   "Export": {
+    "Name": "EdgarQueueStack:ExportsOutputRefStandardFilingsQueue48537FD18295F6FE"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

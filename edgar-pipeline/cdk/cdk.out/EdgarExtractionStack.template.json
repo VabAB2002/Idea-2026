@@ -1,0 +1,407 @@
+{
+ "Description": "EDGAR Pipeline - Step Functions extraction workflow",
+ "Resources": {
+  "StateMachineLogs3CB16D3C": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/stepfunctions/edgar-extraction",
+    "RetentionInDays": 731,
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "EdgarExtractionStack/StateMachineLogs/Resource"
+   }
+  },
+  "ExtractionStateMachineRole5F08D431": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "states.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarExtractionStack/ExtractionStateMachine/Role/Resource"
+   }
+  },
+  "ExtractionStateMachineRoleDefaultPolicy7DD46A50": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "ecs:RunTask",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          "arn:",
+          {
+           "Fn::Select": [
+            1,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "EdgarEcsStack:ExportsOutputRefExtractorTask0053BF1EE38F4C2D"
+              }
+             ]
+            }
+           ]
+          },
+          ":",
+          {
+           "Fn::Select": [
+            2,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "EdgarEcsStack:ExportsOutputRefExtractorTask0053BF1EE38F4C2D"
+              }
+             ]
+            }
+           ]
+          },
+          ":",
+          {
+           "Fn::Select": [
+            3,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "EdgarEcsStack:ExportsOutputRefExtractorTask0053BF1EE38F4C2D"
+              }
+             ]
+            }
+           ]
+          },
+          ":",
+          {
+           "Fn::Select": [
+            4,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "EdgarEcsStack:ExportsOutputRefExtractorTask0053BF1EE38F4C2D"
+              }
+             ]
+            }
+           ]
+          },
+          ":",
+          {
+           "Fn::Select": [
+            0,
+            {
+             "Fn::Split": [
+              "/",
+              {
+               "Fn::Select": [
+                5,
+                {
+                 "Fn::Split": [
+                  ":",
+                  {
+                   "Fn::ImportValue": "EdgarEcsStack:ExportsOutputRefExtractorTask0053BF1EE38F4C2D"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "/",
+          {
+           "Fn::Select": [
+            1,
+            {
+             "Fn::Split": [
+              "/",
+              {
+               "Fn::Select": [
+                5,
+                {
+                 "Fn::Split": [
+                  ":",
+                  {
+                   "Fn::ImportValue": "EdgarEcsStack:ExportsOutputRefExtractorTask0053BF1EE38F4C2D"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          ":*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": [
+        "ecs:StopTask",
+        "ecs:DescribeTasks"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": "iam:PassRole",
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "EdgarEcsStack:ExportsOutputFnGetAttEcsTaskRole8DFA0181Arn43EC6E0B"
+        },
+        {
+         "Fn::ImportValue": "EdgarEcsStack:ExportsOutputFnGetAttEcsExecutionRoleFD93B7A2ArnB52661F4"
+        }
+       ]
+      },
+      {
+       "Action": [
+        "events:PutTargets",
+        "events:PutRule",
+        "events:DescribeRule"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          "arn:",
+          {
+           "Ref": "AWS::Partition"
+          },
+          ":events:us-east-1:114594328643:rule/StepFunctionsGetEventsForECSTaskRule"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": [
+        "logs:CreateLogDelivery",
+        "logs:GetLogDelivery",
+        "logs:UpdateLogDelivery",
+        "logs:DeleteLogDelivery",
+        "logs:ListLogDeliveries",
+        "logs:PutResourcePolicy",
+        "logs:DescribeResourcePolicies",
+        "logs:DescribeLogGroups"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "xray:PutTraceSegments",
+        "xray:PutTelemetryRecords",
+        "xray:GetSamplingRules",
+        "xray:GetSamplingTargets"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ExtractionStateMachineRoleDefaultPolicy7DD46A50",
+    "Roles": [
+     {
+      "Ref": "ExtractionStateMachineRole5F08D431"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarExtractionStack/ExtractionStateMachine/Role/DefaultPolicy/Resource"
+   }
+  },
+  "ExtractionStateMachineEC59ACBD": {
+   "Type": "AWS::StepFunctions::StateMachine",
+   "Properties": {
+    "DefinitionString": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"StartAt\":\"RunExtraction\",\"States\":{\"RunExtraction\":{\"Next\":\"ExtractionComplete\",\"Catch\":[{\"ErrorEquals\":[\"States.ALL\"],\"ResultPath\":\"$.error\",\"Next\":\"ExtractionFailed\"}],\"Type\":\"Task\",\"ResultPath\":\"$.extraction_result\",\"Resource\":\"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":states:::ecs:runTask.sync\",\"Parameters\":{\"Cluster\":\"",
+       {
+        "Fn::ImportValue": "EdgarEcsStack:ExportsOutputFnGetAttExtractorClusterFDED0168ArnCB37CB09"
+       },
+       "\",\"TaskDefinition\":\"edgar-extractor\",\"NetworkConfiguration\":{\"AwsvpcConfiguration\":{\"AssignPublicIp\":\"ENABLED\",\"Subnets\":[\"",
+       {
+        "Fn::ImportValue": "EdgarEcsStack:ExportsOutputRefExtractorVpcPublicSubnet1Subnet04A5495BDFEBC821"
+       },
+       "\",\"",
+       {
+        "Fn::ImportValue": "EdgarEcsStack:ExportsOutputRefExtractorVpcPublicSubnet2Subnet7C1F3E2043C2394F"
+       },
+       "\"],\"SecurityGroups\":[\"",
+       {
+        "Fn::ImportValue": "EdgarEcsStack:ExportsOutputFnGetAttExtractorSecurityGroup9BE56C66GroupId681E3580"
+       },
+       "\"]}},\"Overrides\":{\"ContainerOverrides\":[{\"Name\":\"edgar-extractor\",\"Command.$\":\"$.command\"}]},\"LaunchType\":\"FARGATE\",\"PlatformVersion\":\"LATEST\"}},\"ExtractionComplete\":{\"Type\":\"Succeed\",\"Comment\":\"Filing extraction completed successfully\"},\"ExtractionFailed\":{\"Type\":\"Fail\",\"Error\":\"EXTRACTION_ERROR\",\"Cause\":\"Extraction task failed\"}},\"TimeoutSeconds\":3600}"
+      ]
+     ]
+    },
+    "LoggingConfiguration": {
+     "Destinations": [
+      {
+       "CloudWatchLogsLogGroup": {
+        "LogGroupArn": {
+         "Fn::GetAtt": [
+          "StateMachineLogs3CB16D3C",
+          "Arn"
+         ]
+        }
+       }
+      }
+     ],
+     "Level": "ALL"
+    },
+    "RoleArn": {
+     "Fn::GetAtt": [
+      "ExtractionStateMachineRole5F08D431",
+      "Arn"
+     ]
+    },
+    "StateMachineName": "edgar-extraction-workflow",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "TracingConfiguration": {
+     "Enabled": true
+    }
+   },
+   "DependsOn": [
+    "ExtractionStateMachineRoleDefaultPolicy7DD46A50",
+    "ExtractionStateMachineRole5F08D431"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "EdgarExtractionStack/ExtractionStateMachine/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/1WLwY7CMAxEv4W7a7b0E9DCZdGidu/IawKYhqSqHSEU5d8RRUhwem80MwtcNA1+zeiqFe/7yss/5s6Ie6Cr7rKaGw4psEkMujPSXvGbtU3hj7SHjxpzl5id28OKxENnZG5DfJLgYHkI77mAj0fF/BOP6zGm4dG/vIDQBXMb/XSbuI1e+PaITysFWqcxjTxtfpMNyQpsb3aKYd5gXWNdz84qUo0pmFwctk/eAWR8a+LxAAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarExtractionStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "StateMachineArn": {
+   "Value": {
+    "Ref": "ExtractionStateMachineEC59ACBD"
+   }
+  },
+  "StateMachineName": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ExtractionStateMachineEC59ACBD",
+     "Name"
+    ]
+   }
+  },
+  "ExampleInput": {
+   "Description": "Example input for starting an extraction",
+   "Value": "{\"accession_number\": \"0001325878-26-000002\", \"cik\": \"0001325878\", \"form_type\": \"8-K\", \"command\": [\"--accession-number\", \"0001325878-26-000002\", \"--cik\", \"0001325878\", \"--form-type\", \"8-K\"]}"
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

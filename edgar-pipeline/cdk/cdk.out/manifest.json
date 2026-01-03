@@ -1,0 +1,1874 @@
+{
+  "version": "48.0.0",
+  "artifacts": {
+    "EdgarStorageStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "EdgarStorageStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "EdgarStorageStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://114594328643/us-east-1",
+      "properties": {
+        "templateFile": "EdgarStorageStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "cdk",
+          "Project": "edgar-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-deploy-role-114594328643-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-cfn-exec-role-114594328643-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-114594328643-us-east-1/dfb07c1955ee566af4c9c4b25c6e0a5151c9932ee05dbf08f07b661d17c1bdfc.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "EdgarStorageStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-lookup-role-114594328643-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "EdgarStorageStack.assets"
+      ],
+      "metadata": {
+        "/EdgarStorageStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "cdk"
+              },
+              {
+                "Key": "Project",
+                "Value": "edgar-pipeline"
+              }
+            ]
+          }
+        ],
+        "/EdgarStorageStack/RawFilingsBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawFilingsBucket5C23D682"
+          }
+        ],
+        "/EdgarStorageStack/StructuredDataBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StructuredDataBucket5558431F"
+          }
+        ],
+        "/EdgarStorageStack/DlqArchiveBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DlqArchiveBucketDC112611"
+          }
+        ],
+        "/EdgarStorageStack/DeduplicationTable": [
+          {
+            "type": "aws:cdk:hasPhysicalName",
+            "data": {
+              "Ref": "DeduplicationTableAD30DFB7"
+            }
+          }
+        ],
+        "/EdgarStorageStack/DeduplicationTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DeduplicationTableAD30DFB7"
+          }
+        ],
+        "/EdgarStorageStack/DownloadAuditTable": [
+          {
+            "type": "aws:cdk:hasPhysicalName",
+            "data": {
+              "Ref": "DownloadAuditTableFA794AB3"
+            }
+          }
+        ],
+        "/EdgarStorageStack/DownloadAuditTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DownloadAuditTableFA794AB3"
+          }
+        ],
+        "/EdgarStorageStack/ExtractedContentTable": [
+          {
+            "type": "aws:cdk:hasPhysicalName",
+            "data": {
+              "Ref": "ExtractedContentTable0F0741B9"
+            }
+          }
+        ],
+        "/EdgarStorageStack/ExtractedContentTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractedContentTable0F0741B9"
+          }
+        ],
+        "/EdgarStorageStack/RawBucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawBucketName"
+          }
+        ],
+        "/EdgarStorageStack/StructuredBucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StructuredBucketName"
+          }
+        ],
+        "/EdgarStorageStack/DlqBucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DlqBucketName"
+          }
+        ],
+        "/EdgarStorageStack/DedupTableName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DedupTableName"
+          }
+        ],
+        "/EdgarStorageStack/AuditTableName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuditTableName"
+          }
+        ],
+        "/EdgarStorageStack/ContentTableName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ContentTableName"
+          }
+        ],
+        "/EdgarStorageStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Fn::GetAtt\":[\"RawFilingsBucket5C23D682\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttRawFilingsBucket5C23D682ArnE353C6F0"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Fn::GetAtt\":[\"StructuredDataBucket5558431F\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttStructuredDataBucket5558431FArnFEC50769"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Fn::GetAtt\":[\"DlqArchiveBucketDC112611\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttDlqArchiveBucketDC112611Arn9DC125CE"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Fn::GetAtt\":[\"DeduplicationTableAD30DFB7\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttDeduplicationTableAD30DFB7ArnCCBE5AAE"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Fn::GetAtt\":[\"DownloadAuditTableFA794AB3\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttDownloadAuditTableFA794AB3ArnA2009B46"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Fn::GetAtt\":[\"ExtractedContentTable0F0741B9\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttExtractedContentTable0F0741B9Arn599BE288"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Ref\":\"DeduplicationTableAD30DFB7\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefDeduplicationTableAD30DFB71E677653"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Ref\":\"DownloadAuditTableFA794AB3\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefDownloadAuditTableFA794AB3602691BA"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Ref\":\"RawFilingsBucket5C23D682\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefRawFilingsBucket5C23D6829CBCFAE0"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Ref\":\"StructuredDataBucket5558431F\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefStructuredDataBucket5558431F59A63EBE"
+          }
+        ],
+        "/EdgarStorageStack/Exports/Output{\"Ref\":\"ExtractedContentTable0F0741B9\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefExtractedContentTable0F0741B91A6F9479"
+          }
+        ],
+        "/EdgarStorageStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/EdgarStorageStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "EdgarStorageStack"
+    },
+    "EdgarQueueStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "EdgarQueueStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "EdgarQueueStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://114594328643/us-east-1",
+      "properties": {
+        "templateFile": "EdgarQueueStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "cdk",
+          "Project": "edgar-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-deploy-role-114594328643-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-cfn-exec-role-114594328643-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-114594328643-us-east-1/6f84d70e4569407b0e310d190b6589e092c10c68782b314b2615eb8b2d9956f2.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "EdgarQueueStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-lookup-role-114594328643-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "EdgarQueueStack.assets"
+      ],
+      "metadata": {
+        "/EdgarQueueStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "cdk"
+              },
+              {
+                "Key": "Project",
+                "Value": "edgar-pipeline"
+              }
+            ]
+          }
+        ],
+        "/EdgarQueueStack/DeadLetterQueue/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DeadLetterQueue9F481546"
+          }
+        ],
+        "/EdgarQueueStack/PriorityFilingsQueue/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PriorityFilingsQueueB8E36C3E"
+          }
+        ],
+        "/EdgarQueueStack/StandardFilingsQueue/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StandardFilingsQueue48537FD1"
+          }
+        ],
+        "/EdgarQueueStack/PriorityQueueUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PriorityQueueUrl"
+          }
+        ],
+        "/EdgarQueueStack/PriorityQueueArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PriorityQueueArn"
+          }
+        ],
+        "/EdgarQueueStack/StandardQueueUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StandardQueueUrl"
+          }
+        ],
+        "/EdgarQueueStack/StandardQueueArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StandardQueueArn"
+          }
+        ],
+        "/EdgarQueueStack/DlqUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DlqUrl"
+          }
+        ],
+        "/EdgarQueueStack/DlqArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DlqArn"
+          }
+        ],
+        "/EdgarQueueStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/EdgarQueueStack/Exports/Output{\"Fn::GetAtt\":[\"PriorityFilingsQueueB8E36C3E\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttPriorityFilingsQueueB8E36C3EArnFFAE76CF"
+          }
+        ],
+        "/EdgarQueueStack/Exports/Output{\"Fn::GetAtt\":[\"StandardFilingsQueue48537FD1\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttStandardFilingsQueue48537FD1ArnD1CB87B7"
+          }
+        ],
+        "/EdgarQueueStack/Exports/Output{\"Fn::GetAtt\":[\"DeadLetterQueue9F481546\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttDeadLetterQueue9F481546ArnC8EFA2F7"
+          }
+        ],
+        "/EdgarQueueStack/Exports/Output{\"Ref\":\"PriorityFilingsQueueB8E36C3E\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefPriorityFilingsQueueB8E36C3EBB712DD7"
+          }
+        ],
+        "/EdgarQueueStack/Exports/Output{\"Ref\":\"StandardFilingsQueue48537FD1\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefStandardFilingsQueue48537FD18295F6FE"
+          }
+        ],
+        "/EdgarQueueStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/EdgarQueueStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "EdgarQueueStack"
+    },
+    "EdgarDatabaseStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "EdgarDatabaseStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "EdgarDatabaseStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://114594328643/us-east-1",
+      "properties": {
+        "templateFile": "EdgarDatabaseStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "cdk",
+          "Project": "edgar-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-deploy-role-114594328643-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-cfn-exec-role-114594328643-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-114594328643-us-east-1/186f2aac7b051fceb429759fe5bef84165b9155975b3e817e7d1c3d43d127378.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "EdgarDatabaseStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-lookup-role-114594328643-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "EdgarDatabaseStack.assets"
+      ],
+      "metadata": {
+        "/EdgarDatabaseStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "cdk"
+              },
+              {
+                "Key": "Project",
+                "Value": "edgar-pipeline"
+              }
+            ]
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpc32EE8954"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/publicSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcpublicSubnet1Subnet1D32E234"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/publicSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcpublicSubnet1RouteTable00A3FADC"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/publicSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcpublicSubnet1RouteTableAssociation19A943D9"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/publicSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcpublicSubnet1DefaultRoute475AB19B"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/publicSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcpublicSubnet2Subnet79EFCAEE"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/publicSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcpublicSubnet2RouteTable8A689DCF"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/publicSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcpublicSubnet2RouteTableAssociation4E8B4DD3"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/publicSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcpublicSubnet2DefaultRouteEDF5EAD4"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/isolatedSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcisolatedSubnet1SubnetFF1417FD"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/isolatedSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcisolatedSubnet1RouteTable0B7FF94C"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/isolatedSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcisolatedSubnet1RouteTableAssociation881DEBA4"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/isolatedSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcisolatedSubnet2SubnetE0746E69"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/isolatedSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcisolatedSubnet2RouteTable3E966CC1"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/isolatedSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcisolatedSubnet2RouteTableAssociation8DE33AB5"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcIGW6AD37497"
+          }
+        ],
+        "/EdgarDatabaseStack/EdgarVpc/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarVpcVPCGW7BA580B3"
+          }
+        ],
+        "/EdgarDatabaseStack/DatabaseSecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DatabaseSecurityGroup7319C0F6"
+          }
+        ],
+        "/EdgarDatabaseStack/MetadataDatabase/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MetadataDatabaseSubnetGroup6F7D44AB"
+          }
+        ],
+        "/EdgarDatabaseStack/MetadataDatabase/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarDatabaseStackMetadataDatabaseSecret40DA51963fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/EdgarDatabaseStack/MetadataDatabase/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MetadataDatabaseSecretAttachment80E29DCA"
+          }
+        ],
+        "/EdgarDatabaseStack/MetadataDatabase/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MetadataDatabase7587B6E1"
+          }
+        ],
+        "/EdgarDatabaseStack/VpcId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcId"
+          }
+        ],
+        "/EdgarDatabaseStack/DatabaseEndpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DatabaseEndpoint"
+          }
+        ],
+        "/EdgarDatabaseStack/DatabasePort": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DatabasePort"
+          }
+        ],
+        "/EdgarDatabaseStack/DatabaseSecretArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DatabaseSecretArn"
+          }
+        ],
+        "/EdgarDatabaseStack/DatabaseName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DatabaseName"
+          }
+        ],
+        "/EdgarDatabaseStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/EdgarDatabaseStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/EdgarDatabaseStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "EdgarDatabaseStack"
+    },
+    "EdgarIamStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "EdgarIamStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "EdgarIamStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://114594328643/us-east-1",
+      "properties": {
+        "templateFile": "EdgarIamStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "cdk",
+          "Project": "edgar-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-deploy-role-114594328643-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-cfn-exec-role-114594328643-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-114594328643-us-east-1/09db79cb0af7d01fb0033346c3cdbdbfd613e98eedea078adcde3c8ebc3e2a3b.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "EdgarIamStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-lookup-role-114594328643-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "EdgarStorageStack",
+        "EdgarQueueStack",
+        "EdgarIamStack.assets"
+      ],
+      "metadata": {
+        "/EdgarIamStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "cdk"
+              },
+              {
+                "Key": "Project",
+                "Value": "edgar-pipeline"
+              }
+            ]
+          }
+        ],
+        "/EdgarIamStack/LambdaExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaExecutionRoleD5C26073"
+          }
+        ],
+        "/EdgarIamStack/LambdaExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaExecutionRoleDefaultPolicy6D69732F"
+          }
+        ],
+        "/EdgarIamStack/EcsTaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsTaskRole8DFA0181"
+          }
+        ],
+        "/EdgarIamStack/EcsTaskRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsTaskRoleDefaultPolicy50882C77"
+          }
+        ],
+        "/EdgarIamStack/EcsExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsExecutionRoleFD93B7A2"
+          }
+        ],
+        "/EdgarIamStack/StepFunctionsRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StepFunctionsRole575CBBE2"
+          }
+        ],
+        "/EdgarIamStack/StepFunctionsRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StepFunctionsRoleDefaultPolicy14E0B433"
+          }
+        ],
+        "/EdgarIamStack/LambdaRoleArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaRoleArn"
+          }
+        ],
+        "/EdgarIamStack/EcsTaskRoleArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsTaskRoleArn"
+          }
+        ],
+        "/EdgarIamStack/EcsExecutionRoleArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsExecutionRoleArn"
+          }
+        ],
+        "/EdgarIamStack/StepFunctionsRoleArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StepFunctionsRoleArn"
+          }
+        ],
+        "/EdgarIamStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/EdgarIamStack/Exports/Output{\"Fn::GetAtt\":[\"LambdaExecutionRoleD5C26073\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttLambdaExecutionRoleD5C26073ArnADAF6607"
+          }
+        ],
+        "/EdgarIamStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/EdgarIamStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "EdgarIamStack"
+    },
+    "EdgarMonitoringStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "EdgarMonitoringStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "EdgarMonitoringStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://114594328643/us-east-1",
+      "properties": {
+        "templateFile": "EdgarMonitoringStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "cdk",
+          "Project": "edgar-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-deploy-role-114594328643-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-cfn-exec-role-114594328643-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-114594328643-us-east-1/ce3a96f87cc68db581217ba6655ae5c902a86c2705485efca5f6dbbc62448f4a.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "EdgarMonitoringStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-lookup-role-114594328643-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "EdgarMonitoringStack.assets"
+      ],
+      "metadata": {
+        "/EdgarMonitoringStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "cdk"
+              },
+              {
+                "Key": "Project",
+                "Value": "edgar-pipeline"
+              }
+            ]
+          }
+        ],
+        "/EdgarMonitoringStack/RssPollerLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RssPollerLogGroup40B55637"
+          }
+        ],
+        "/EdgarMonitoringStack/DownloaderLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DownloaderLogGroupC45AB014"
+          }
+        ],
+        "/EdgarMonitoringStack/OrchestratorLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrchestratorLogGroupE3FD5A7F"
+          }
+        ],
+        "/EdgarMonitoringStack/ExtractionLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractionLogGroup7370F756"
+          }
+        ],
+        "/EdgarMonitoringStack/StepFunctionsLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StepFunctionsLogGroup8EBFF7CF"
+          }
+        ],
+        "/EdgarMonitoringStack/BackfillLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BackfillLogGroupA03123B9"
+          }
+        ],
+        "/EdgarMonitoringStack/EdgarPipelineDashboard/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EdgarPipelineDashboardA2C715F8"
+          }
+        ],
+        "/EdgarMonitoringStack/RssPollerLogGroupName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RssPollerLogGroupName"
+          }
+        ],
+        "/EdgarMonitoringStack/DownloaderLogGroupName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DownloaderLogGroupName"
+          }
+        ],
+        "/EdgarMonitoringStack/DashboardName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardName"
+          }
+        ],
+        "/EdgarMonitoringStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/EdgarMonitoringStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/EdgarMonitoringStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "EdgarMonitoringStack"
+    },
+    "EdgarLambdaStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "EdgarLambdaStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "EdgarLambdaStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://114594328643/us-east-1",
+      "properties": {
+        "templateFile": "EdgarLambdaStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "cdk",
+          "Project": "edgar-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-deploy-role-114594328643-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-cfn-exec-role-114594328643-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-114594328643-us-east-1/b94cb646749dad42733773f255880517455b8e13770deb10d96b567f3e984a37.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "EdgarLambdaStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-lookup-role-114594328643-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "EdgarIamStack",
+        "EdgarStorageStack",
+        "EdgarQueueStack",
+        "EdgarLambdaStack.assets"
+      ],
+      "metadata": {
+        "/EdgarLambdaStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "cdk"
+              },
+              {
+                "Key": "Project",
+                "Value": "edgar-pipeline"
+              }
+            ]
+          }
+        ],
+        "/EdgarLambdaStack/RssPollerFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RssPollerFunctionBD5A2B97"
+          }
+        ],
+        "/EdgarLambdaStack/RssPollerSchedule/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RssPollerScheduleCCF5526B"
+          }
+        ],
+        "/EdgarLambdaStack/RssPollerSchedule/AllowEventRuleEdgarLambdaStackRssPollerFunction249DBE1E": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RssPollerScheduleAllowEventRuleEdgarLambdaStackRssPollerFunction249DBE1EB47B796D"
+          }
+        ],
+        "/EdgarLambdaStack/DownloaderFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DownloaderFunction2A0E496C"
+          }
+        ],
+        "/EdgarLambdaStack/DownloaderFunction/SqsEventSource:EdgarQueueStackPriorityFilingsQueue716BD467/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DownloaderFunctionSqsEventSourceEdgarQueueStackPriorityFilingsQueue716BD467480C36F6"
+          }
+        ],
+        "/EdgarLambdaStack/DownloaderFunction/SqsEventSource:EdgarQueueStackStandardFilingsQueue52F7E8D8/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DownloaderFunctionSqsEventSourceEdgarQueueStackStandardFilingsQueue52F7E8D8BDAA9702"
+          }
+        ],
+        "/EdgarLambdaStack/RssPollerArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RssPollerArn"
+          }
+        ],
+        "/EdgarLambdaStack/DownloaderArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DownloaderArn"
+          }
+        ],
+        "/EdgarLambdaStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/EdgarLambdaStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/EdgarLambdaStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "EdgarLambdaStack"
+    },
+    "EdgarEcsStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "EdgarEcsStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "EdgarEcsStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://114594328643/us-east-1",
+      "properties": {
+        "templateFile": "EdgarEcsStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "cdk",
+          "Project": "edgar-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-deploy-role-114594328643-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-cfn-exec-role-114594328643-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-114594328643-us-east-1/89f9e7fe3da1ed9ce37134d18e795968e6c26baa31232091b361da5dfa094b26.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "EdgarEcsStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-lookup-role-114594328643-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "EdgarStorageStack",
+        "EdgarEcsStack.assets"
+      ],
+      "metadata": {
+        "/EdgarEcsStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "cdk"
+              },
+              {
+                "Key": "Project",
+                "Value": "edgar-pipeline"
+              }
+            ]
+          }
+        ],
+        "/EdgarEcsStack/ExtractorRepo/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorRepoDC2E0D85"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcB950F514"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/PublicSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcPublicSubnet1Subnet04A5495B"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/PublicSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcPublicSubnet1RouteTableBB6D2992"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/PublicSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcPublicSubnet1RouteTableAssociation4C7E5A1A"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/PublicSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcPublicSubnet1DefaultRoute4D72401D"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/PublicSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcPublicSubnet2Subnet7C1F3E20"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/PublicSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcPublicSubnet2RouteTableF670682F"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/PublicSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcPublicSubnet2RouteTableAssociation600D5553"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/PublicSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcPublicSubnet2DefaultRoute8B04249B"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcIGW51DF4C6E"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorVpc/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorVpcVPCGWEDC6E94A"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorCluster/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorClusterFDED0168"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorLogs/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorLogsB1DF279A"
+          }
+        ],
+        "/EdgarEcsStack/EcsExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsExecutionRoleFD93B7A2"
+          }
+        ],
+        "/EdgarEcsStack/EcsExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsExecutionRoleDefaultPolicy9114F99B"
+          }
+        ],
+        "/EdgarEcsStack/EcsTaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsTaskRole8DFA0181"
+          }
+        ],
+        "/EdgarEcsStack/EcsTaskRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcsTaskRoleDefaultPolicy50882C77"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorTask/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorTask0053BF1E"
+          }
+        ],
+        "/EdgarEcsStack/ExtractorSecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractorSecurityGroup9BE56C66"
+          }
+        ],
+        "/EdgarEcsStack/EcrRepoUri": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcrRepoUri"
+          }
+        ],
+        "/EdgarEcsStack/ClusterArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ClusterArn"
+          }
+        ],
+        "/EdgarEcsStack/TaskDefinitionArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TaskDefinitionArn"
+          }
+        ],
+        "/EdgarEcsStack/VpcId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcId"
+          }
+        ],
+        "/EdgarEcsStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/EdgarEcsStack/Exports/Output{\"Ref\":\"ExtractorTask0053BF1E\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefExtractorTask0053BF1EE38F4C2D"
+          }
+        ],
+        "/EdgarEcsStack/Exports/Output{\"Fn::GetAtt\":[\"EcsTaskRole8DFA0181\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttEcsTaskRole8DFA0181Arn43EC6E0B"
+          }
+        ],
+        "/EdgarEcsStack/Exports/Output{\"Fn::GetAtt\":[\"EcsExecutionRoleFD93B7A2\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttEcsExecutionRoleFD93B7A2ArnB52661F4"
+          }
+        ],
+        "/EdgarEcsStack/Exports/Output{\"Fn::GetAtt\":[\"ExtractorClusterFDED0168\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttExtractorClusterFDED0168ArnCB37CB09"
+          }
+        ],
+        "/EdgarEcsStack/Exports/Output{\"Ref\":\"ExtractorVpcPublicSubnet1Subnet04A5495B\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefExtractorVpcPublicSubnet1Subnet04A5495BDFEBC821"
+          }
+        ],
+        "/EdgarEcsStack/Exports/Output{\"Ref\":\"ExtractorVpcPublicSubnet2Subnet7C1F3E20\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefExtractorVpcPublicSubnet2Subnet7C1F3E2043C2394F"
+          }
+        ],
+        "/EdgarEcsStack/Exports/Output{\"Fn::GetAtt\":[\"ExtractorSecurityGroup9BE56C66\",\"GroupId\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttExtractorSecurityGroup9BE56C66GroupId681E3580"
+          }
+        ],
+        "/EdgarEcsStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/EdgarEcsStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "EdgarEcsStack"
+    },
+    "EdgarExtractionStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "EdgarExtractionStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "EdgarExtractionStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://114594328643/us-east-1",
+      "properties": {
+        "templateFile": "EdgarExtractionStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "cdk",
+          "Project": "edgar-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-deploy-role-114594328643-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-cfn-exec-role-114594328643-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-114594328643-us-east-1/8d793f521e5db9c9bcbd0a6c1d0f36914492e59e6193aefbe6f6ef21cb361d6b.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "EdgarExtractionStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-lookup-role-114594328643-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "EdgarEcsStack",
+        "EdgarExtractionStack.assets"
+      ],
+      "metadata": {
+        "/EdgarExtractionStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "cdk"
+              },
+              {
+                "Key": "Project",
+                "Value": "edgar-pipeline"
+              }
+            ]
+          }
+        ],
+        "/EdgarExtractionStack/StateMachineLogs/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StateMachineLogs3CB16D3C"
+          }
+        ],
+        "/EdgarExtractionStack/ExtractionStateMachine/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractionStateMachineRole5F08D431"
+          }
+        ],
+        "/EdgarExtractionStack/ExtractionStateMachine/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractionStateMachineRoleDefaultPolicy7DD46A50"
+          }
+        ],
+        "/EdgarExtractionStack/ExtractionStateMachine/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExtractionStateMachineEC59ACBD"
+          }
+        ],
+        "/EdgarExtractionStack/StateMachineArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StateMachineArn"
+          }
+        ],
+        "/EdgarExtractionStack/StateMachineName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StateMachineName"
+          }
+        ],
+        "/EdgarExtractionStack/ExampleInput": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExampleInput"
+          }
+        ],
+        "/EdgarExtractionStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/EdgarExtractionStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/EdgarExtractionStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "EdgarExtractionStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    },
+    "aws-cdk-lib/feature-flag-report": {
+      "type": "cdk:feature-flag-report",
+      "properties": {
+        "module": "aws-cdk-lib",
+        "flags": {
+          "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": {
+            "recommendedValue": true,
+            "explanation": "Pass signingProfileName to CfnSigningProfile"
+          },
+          "@aws-cdk/core:newStyleStackSynthesis": {
+            "recommendedValue": true,
+            "explanation": "Switch to new stack synthesis method which enables CI/CD",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:stackRelativeExports": {
+            "recommendedValue": true,
+            "explanation": "Name exports based on the construct paths relative to the stack, rather than the global construct path",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-ecs-patterns:secGroupsDisablesImplicitOpenListener": {
+            "recommendedValue": true,
+            "explanation": "Disable implicit openListener when custom security groups are provided"
+          },
+          "@aws-cdk/aws-rds:lowercaseDbIdentifier": {
+            "recommendedValue": true,
+            "explanation": "Force lowercasing of RDS Cluster names in CDK",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-apigateway:usagePlanKeyOrderInsensitiveId": {
+            "recommendedValue": true,
+            "explanation": "Allow adding/removing multiple UsagePlanKeys independently",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-lambda:recognizeVersionProps": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the  `fn.currentVersion`.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-lambda:recognizeLayerVersion": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the `fn.currentVersion`."
+          },
+          "@aws-cdk/aws-cloudfront:defaultSecurityPolicyTLSv1.2_2021": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to have cloudfront distributions use the security policy TLSv1.2_2021 by default.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:checkSecretUsage": {
+            "recommendedValue": true,
+            "explanation": "Enable this flag to make it impossible to accidentally use SecretValues in unsafe locations"
+          },
+          "@aws-cdk/core:target-partitions": {
+            "recommendedValue": [
+              "aws",
+              "aws-cn"
+            ],
+            "explanation": "What regions to include in lookup tables of environment agnostic stacks"
+          },
+          "@aws-cdk-containers/ecs-service-extensions:enableDefaultLogDriver": {
+            "recommendedValue": true,
+            "explanation": "ECS extensions will automatically add an `awslogs` driver if no logging is specified"
+          },
+          "@aws-cdk/aws-ec2:uniqueImdsv2TemplateName": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to have Launch Templates generated by the `InstanceRequireImdsv2Aspect` use unique names."
+          },
+          "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": {
+            "recommendedValue": true,
+            "explanation": "ARN format used by ECS. In the new ARN format, the cluster name is part of the resource ID."
+          },
+          "@aws-cdk/aws-iam:minimizePolicies": {
+            "recommendedValue": true,
+            "explanation": "Minimize IAM policies by combining Statements"
+          },
+          "@aws-cdk/core:validateSnapshotRemovalPolicy": {
+            "recommendedValue": true,
+            "explanation": "Error on snapshot removal policies on resources that do not support it."
+          },
+          "@aws-cdk/aws-codepipeline:crossAccountKeyAliasStackSafeResourceName": {
+            "recommendedValue": true,
+            "explanation": "Generate key aliases that include the stack name"
+          },
+          "@aws-cdk/aws-s3:createDefaultLoggingPolicy": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to create an S3 bucket policy by default in cases where an AWS service would automatically create the Policy if one does not exist."
+          },
+          "@aws-cdk/aws-sns-subscriptions:restrictSqsDescryption": {
+            "recommendedValue": true,
+            "explanation": "Restrict KMS key policy for encrypted Queues a bit more"
+          },
+          "@aws-cdk/aws-apigateway:disableCloudWatchRole": {
+            "recommendedValue": true,
+            "explanation": "Make default CloudWatch Role behavior safe for multiple API Gateways in one environment"
+          },
+          "@aws-cdk/core:enablePartitionLiterals": {
+            "recommendedValue": true,
+            "explanation": "Make ARNs concrete if AWS partition is known"
+          },
+          "@aws-cdk/aws-events:eventsTargetQueueSameAccount": {
+            "recommendedValue": true,
+            "explanation": "Event Rules may only push to encrypted SQS queues in the same account"
+          },
+          "@aws-cdk/aws-ecs:disableExplicitDeploymentControllerForCircuitBreaker": {
+            "recommendedValue": true,
+            "explanation": "Avoid setting the \"ECS\" deployment controller when adding a circuit breaker"
+          },
+          "@aws-cdk/aws-iam:importedRoleStackSafeDefaultPolicyName": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature to create default policy names for imported roles that depend on the stack the role is in."
+          },
+          "@aws-cdk/aws-s3:serverAccessLogsUseBucketPolicy": {
+            "recommendedValue": true,
+            "explanation": "Use S3 Bucket Policy instead of ACLs for Server Access Logging"
+          },
+          "@aws-cdk/aws-route53-patters:useCertificate": {
+            "recommendedValue": true,
+            "explanation": "Use the official `Certificate` resource instead of `DnsValidatedCertificate`"
+          },
+          "@aws-cdk/customresources:installLatestAwsSdkDefault": {
+            "recommendedValue": false,
+            "explanation": "Whether to install the latest SDK by default in AwsCustomResource"
+          },
+          "@aws-cdk/aws-rds:databaseProxyUniqueResourceName": {
+            "recommendedValue": true,
+            "explanation": "Use unique resource name for Database Proxy"
+          },
+          "@aws-cdk/aws-codedeploy:removeAlarmsFromDeploymentGroup": {
+            "recommendedValue": true,
+            "explanation": "Remove CloudWatch alarms from deployment group"
+          },
+          "@aws-cdk/aws-apigateway:authorizerChangeDeploymentLogicalId": {
+            "recommendedValue": true,
+            "explanation": "Include authorizer configuration in the calculation of the API deployment logical ID."
+          },
+          "@aws-cdk/aws-ec2:launchTemplateDefaultUserData": {
+            "recommendedValue": true,
+            "explanation": "Define user data for a launch template by default when a machine image is provided."
+          },
+          "@aws-cdk/aws-secretsmanager:useAttachedSecretResourcePolicyForSecretTargetAttachments": {
+            "recommendedValue": true,
+            "explanation": "SecretTargetAttachments uses the ResourcePolicy of the attached Secret."
+          },
+          "@aws-cdk/aws-redshift:columnId": {
+            "recommendedValue": true,
+            "explanation": "Whether to use an ID to track Redshift column changes"
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:enableEmrServicePolicyV2": {
+            "recommendedValue": true,
+            "explanation": "Enable AmazonEMRServicePolicy_v2 managed policies"
+          },
+          "@aws-cdk/aws-ec2:restrictDefaultSecurityGroup": {
+            "recommendedValue": true,
+            "explanation": "Restrict access to the VPC default security group"
+          },
+          "@aws-cdk/aws-apigateway:requestValidatorUniqueId": {
+            "recommendedValue": true,
+            "explanation": "Generate a unique id for each RequestValidator added to a method"
+          },
+          "@aws-cdk/aws-kms:aliasNameRef": {
+            "recommendedValue": true,
+            "explanation": "KMS Alias name and keyArn will have implicit reference to KMS Key"
+          },
+          "@aws-cdk/aws-kms:applyImportedAliasPermissionsToPrincipal": {
+            "recommendedValue": true,
+            "explanation": "Enable grant methods on Aliases imported by name to use kms:ResourceAliases condition"
+          },
+          "@aws-cdk/aws-autoscaling:generateLaunchTemplateInsteadOfLaunchConfig": {
+            "recommendedValue": true,
+            "explanation": "Generate a launch template when creating an AutoScalingGroup"
+          },
+          "@aws-cdk/core:includePrefixInUniqueNameGeneration": {
+            "recommendedValue": true,
+            "explanation": "Include the stack prefix in the stack name generation process"
+          },
+          "@aws-cdk/aws-efs:denyAnonymousAccess": {
+            "recommendedValue": true,
+            "explanation": "EFS denies anonymous clients accesses"
+          },
+          "@aws-cdk/aws-opensearchservice:enableOpensearchMultiAzWithStandby": {
+            "recommendedValue": true,
+            "explanation": "Enables support for Multi-AZ with Standby deployment for opensearch domains"
+          },
+          "@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion": {
+            "recommendedValue": true,
+            "explanation": "Enables aws-lambda-nodejs.Function to use the latest available NodeJs runtime as the default"
+          },
+          "@aws-cdk/aws-efs:mountTargetOrderInsensitiveLogicalId": {
+            "recommendedValue": true,
+            "explanation": "When enabled, mount targets will have a stable logicalId that is linked to the associated subnet."
+          },
+          "@aws-cdk/aws-rds:auroraClusterChangeScopeOfInstanceParameterGroupWithEachParameters": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a scope of InstanceParameterGroup for AuroraClusterInstance with each parameters will change."
+          },
+          "@aws-cdk/aws-appsync:useArnForSourceApiAssociationIdentifier": {
+            "recommendedValue": true,
+            "explanation": "When enabled, will always use the arn for identifiers for CfnSourceApiAssociation in the GraphqlApi construct rather than id."
+          },
+          "@aws-cdk/aws-rds:preventRenderingDeprecatedCredentials": {
+            "recommendedValue": true,
+            "explanation": "When enabled, creating an RDS database cluster from a snapshot will only render credentials for snapshot credentials."
+          },
+          "@aws-cdk/aws-codepipeline-actions:useNewDefaultBranchForCodeCommitSource": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the CodeCommit source action is using the default branch name 'main'."
+          },
+          "@aws-cdk/aws-cloudwatch-actions:changeLambdaPermissionLogicalIdForLambdaAction": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the logical ID of a Lambda permission for a Lambda action includes an alarm ID."
+          },
+          "@aws-cdk/aws-codepipeline:crossAccountKeysDefaultValueToFalse": {
+            "recommendedValue": true,
+            "explanation": "Enables Pipeline to set the default value for crossAccountKeys to false."
+          },
+          "@aws-cdk/aws-codepipeline:defaultPipelineTypeToV2": {
+            "recommendedValue": true,
+            "explanation": "Enables Pipeline to set the default pipeline type to V2."
+          },
+          "@aws-cdk/aws-kms:reduceCrossAccountRegionPolicyScope": {
+            "recommendedValue": true,
+            "explanation": "When enabled, IAM Policy created from KMS key grant will reduce the resource scope to this key only."
+          },
+          "@aws-cdk/pipelines:reduceAssetRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "Remove the root account principal from PipelineAssetsFileRole trust policy",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-eks:nodegroupNameAttribute": {
+            "recommendedValue": true,
+            "explanation": "When enabled, nodegroupName attribute of the provisioned EKS NodeGroup will not have the cluster name prefix."
+          },
+          "@aws-cdk/aws-ec2:ebsDefaultGp3Volume": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default volume type of the EBS volume will be GP3"
+          },
+          "@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm": {
+            "recommendedValue": true,
+            "explanation": "When enabled, remove default deployment alarm settings"
+          },
+          "@aws-cdk/custom-resources:logApiResponseDataPropertyTrueDefault": {
+            "recommendedValue": false,
+            "explanation": "When enabled, the custom resource used for `AwsCustomResource` will configure the `logApiResponseData` property as true by default"
+          },
+          "@aws-cdk/aws-s3:keepNotificationInImportedBucket": {
+            "recommendedValue": false,
+            "explanation": "When enabled, Adding notifications to a bucket in the current stack will not remove notification from imported stack."
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:useNewS3UriParametersForBedrockInvokeModelTask": {
+            "recommendedValue": true,
+            "explanation": "When enabled, use new props for S3 URI field in task definition of state machine for bedrock invoke model.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:explicitStackTags": {
+            "recommendedValue": true,
+            "explanation": "When enabled, stack tags need to be assigned explicitly on a Stack."
+          },
+          "@aws-cdk/aws-ecs:reduceEc2FargateCloudWatchPermissions": {
+            "recommendedValue": true,
+            "explanation": "When enabled, we will only grant the necessary permissions when users specify cloudwatch log group through logConfiguration"
+          },
+          "@aws-cdk/aws-dynamodb:resourcePolicyPerReplica": {
+            "recommendedValue": true,
+            "explanation": "When enabled will allow you to specify a resource policy per replica, and not copy the source table policy to all replicas"
+          },
+          "@aws-cdk/aws-ec2:ec2SumTImeoutEnabled": {
+            "recommendedValue": true,
+            "explanation": "When enabled, initOptions.timeout and resourceSignalTimeout values will be summed together."
+          },
+          "@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a Lambda authorizer Permission created when using GraphqlApi will be properly scoped with a SourceArn."
+          },
+          "@aws-cdk/aws-rds:setCorrectValueForDatabaseInstanceReadReplicaInstanceResourceId": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the value of property `instanceResourceId` in construct `DatabaseInstanceReadReplica` will be set to the correct value which is `DbiResourceId` instead of currently `DbInstanceArn`"
+          },
+          "@aws-cdk/core:cfnIncludeRejectComplexResourceUpdateCreatePolicyIntrinsics": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CFN templates added with `cfn-include` will error if the template contains Resource Update or Create policies with CFN Intrinsics that include non-primitive values."
+          },
+          "@aws-cdk/aws-lambda-nodejs:sdkV3ExcludeSmithyPackages": {
+            "recommendedValue": true,
+            "explanation": "When enabled, both `@aws-sdk` and `@smithy` packages will be excluded from the Lambda Node.js 18.x runtime to prevent version mismatches in bundled applications."
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:fixRunEcsTaskPolicy": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the resource of IAM Run Ecs policy generated by SFN EcsRunTask will reference the definition, instead of constructing ARN."
+          },
+          "@aws-cdk/aws-ec2:bastionHostUseAmazonLinux2023ByDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the BastionHost construct will use the latest Amazon Linux 2023 AMI, instead of Amazon Linux 2."
+          },
+          "@aws-cdk/core:aspectStabilization": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a stabilization loop will be run when invoking Aspects during synthesis.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-route53-targets:userPoolDomainNameMethodWithoutCustomResource": {
+            "recommendedValue": true,
+            "explanation": "When enabled, use a new method for DNS Name of user pool domain target without creating a custom resource."
+          },
+          "@aws-cdk/aws-elasticloadbalancingV2:albDualstackWithoutPublicIpv4SecurityGroupRulesDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default security group ingress rules will allow IPv6 ingress from anywhere"
+          },
+          "@aws-cdk/aws-iam:oidcRejectUnauthorizedConnections": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default behaviour of OIDC provider will reject unauthorized connections"
+          },
+          "@aws-cdk/core:enableAdditionalMetadataCollection": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK will expand the scope of usage data collected to better inform CDK development and improve communication for security concerns and emerging issues."
+          },
+          "@aws-cdk/aws-lambda:createNewPoliciesWithAddToRolePolicy": {
+            "recommendedValue": false,
+            "explanation": "[Deprecated] When enabled, Lambda will create new inline policies with AddToRolePolicy instead of adding to the Default Policy Statement"
+          },
+          "@aws-cdk/aws-s3:setUniqueReplicationRoleName": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK will automatically generate a unique role name that is used for s3 object replication."
+          },
+          "@aws-cdk/pipelines:reduceStageRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "Remove the root account principal from Stage addActions trust policy",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-events:requireEventBusPolicySid": {
+            "recommendedValue": true,
+            "explanation": "When enabled, grantPutEventsTo() will use resource policies with Statement IDs for service principals."
+          },
+          "@aws-cdk/core:aspectPrioritiesMutating": {
+            "recommendedValue": true,
+            "explanation": "When set to true, Aspects added by the construct library on your behalf will be given a priority of MUTATING."
+          },
+          "@aws-cdk/aws-dynamodb:retainTableReplica": {
+            "recommendedValue": true,
+            "explanation": "When enabled, table replica will be default to the removal policy of source table unless specified otherwise."
+          },
+          "@aws-cdk/cognito:logUserPoolClientSecretValue": {
+            "recommendedValue": false,
+            "explanation": "When disabled, the value of the user pool client secret will not be logged in the custom resource lambda function logs."
+          },
+          "@aws-cdk/pipelines:reduceCrossAccountActionRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "When enabled, scopes down the trust policy for the cross-account action role",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-stepfunctions:useDistributedMapResultWriterV2": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the resultWriterV2 property of DistributedMap will be used insted of resultWriter"
+          },
+          "@aws-cdk/s3-notifications:addS3TrustKeyPolicyForSnsSubscriptions": {
+            "recommendedValue": true,
+            "explanation": "Add an S3 trust policy to a KMS key resource policy for SNS subscriptions."
+          },
+          "@aws-cdk/aws-ec2:requirePrivateSubnetsForEgressOnlyInternetGateway": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the EgressOnlyGateway resource is only created if private subnets are defined in the dual-stack VPC."
+          },
+          "@aws-cdk/aws-ec2-alpha:useResourceIdForVpcV2Migration": {
+            "recommendedValue": false,
+            "explanation": "When enabled, use resource IDs for VPC V2 migration"
+          },
+          "@aws-cdk/aws-s3:publicAccessBlockedByDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, setting any combination of options for BlockPublicAccess will automatically set true for any options not defined."
+          },
+          "@aws-cdk/aws-lambda:useCdkManagedLogGroup": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK creates and manages loggroup for the lambda function"
+          },
+          "@aws-cdk/aws-elasticloadbalancingv2:networkLoadBalancerWithSecurityGroupByDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, Network Load Balancer will be created with a security group by default."
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:httpInvokeDynamicJsonPathEndpoint": {
+            "recommendedValue": true,
+            "explanation": "When enabled, allows using a dynamic apiEndpoint with JSONPath format in HttpInvoke tasks.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-ecs-patterns:uniqueTargetGroupId": {
+            "recommendedValue": true,
+            "explanation": "When enabled, ECS patterns will generate unique target group IDs to prevent conflicts during load balancer replacement"
+          },
+          "@aws-cdk/aws-route53-patterns:useDistribution": {
+            "recommendedValue": true,
+            "explanation": "Use the `Distribution` resource instead of `CloudFrontWebDistribution`"
+          }
+        }
+      }
+    }
+  },
+  "minimumCliVersion": "2.1033.0"
+}

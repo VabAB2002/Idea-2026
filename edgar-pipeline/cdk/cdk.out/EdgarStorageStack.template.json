@@ -1,0 +1,541 @@
+{
+ "Description": "EDGAR Pipeline - S3 and DynamoDB storage resources",
+ "Resources": {
+  "RawFilingsBucket5C23D682": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": "edgar-raw-filings-114594328643",
+    "LifecycleConfiguration": {
+     "Rules": [
+      {
+       "Id": "TransitionToIntelligentTiering",
+       "Status": "Enabled",
+       "Transitions": [
+        {
+         "StorageClass": "INTELLIGENT_TIERING",
+         "TransitionInDays": 90
+        }
+       ]
+      }
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "EdgarStorageStack/RawFilingsBucket/Resource"
+   }
+  },
+  "StructuredDataBucket5558431F": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": "edgar-structured-data-114594328643",
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "EdgarStorageStack/StructuredDataBucket/Resource"
+   }
+  },
+  "DlqArchiveBucketDC112611": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": "edgar-dlq-archive-114594328643",
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "EdgarStorageStack/DlqArchiveBucket/Resource"
+   }
+  },
+  "DeduplicationTableAD30DFB7": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "accession_number",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "cik",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "filing_date",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "processing_status",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "cik-filing_date-index",
+      "KeySchema": [
+       {
+        "AttributeName": "cik",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "filing_date",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     },
+     {
+      "IndexName": "processing_status-index",
+      "KeySchema": [
+       {
+        "AttributeName": "processing_status",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "accession_number",
+      "KeyType": "HASH"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": true
+    },
+    "TableName": "edgar-filings-seen",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "EdgarStorageStack/DeduplicationTable/Resource"
+   }
+  },
+  "DownloadAuditTableFA794AB3": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "accession_number",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "attempt_timestamp",
+      "AttributeType": "N"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "accession_number",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "attempt_timestamp",
+      "KeyType": "RANGE"
+     }
+    ],
+    "TableName": "edgar-download-audit",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "EdgarStorageStack/DownloadAuditTable/Resource"
+   }
+  },
+  "ExtractedContentTable0F0741B9": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "accession_number",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "content_key",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "cik",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "extraction_timestamp",
+      "AttributeType": "N"
+     },
+     {
+      "AttributeName": "form_type",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "cik-extraction_timestamp-index",
+      "KeySchema": [
+       {
+        "AttributeName": "cik",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "extraction_timestamp",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     },
+     {
+      "IndexName": "form_type-extraction_timestamp-index",
+      "KeySchema": [
+       {
+        "AttributeName": "form_type",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "extraction_timestamp",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "accession_number",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "content_key",
+      "KeyType": "RANGE"
+     }
+    ],
+    "TableName": "edgar-extracted-content",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "EdgarStorageStack/ExtractedContentTable/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/yWJWw7CIBAAz9L/ZZVyAz2ApvpveBmRFpqym6Yh3N3Yfs1kpsdeKTx3ei3CuijGYLA+SNsIei2vWhTWC9voCa7vdFgDtyU9ZWewPrUZ/X/t0hoMvmRe7N5uTDNTg/tGn5xOCqVEKbtvCUEsnChMHoeDP/xKia2IAAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarStorageStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "RawBucketName": {
+   "Value": {
+    "Ref": "RawFilingsBucket5C23D682"
+   }
+  },
+  "StructuredBucketName": {
+   "Value": {
+    "Ref": "StructuredDataBucket5558431F"
+   }
+  },
+  "DlqBucketName": {
+   "Value": {
+    "Ref": "DlqArchiveBucketDC112611"
+   }
+  },
+  "DedupTableName": {
+   "Value": {
+    "Ref": "DeduplicationTableAD30DFB7"
+   }
+  },
+  "AuditTableName": {
+   "Value": {
+    "Ref": "DownloadAuditTableFA794AB3"
+   }
+  },
+  "ContentTableName": {
+   "Value": {
+    "Ref": "ExtractedContentTable0F0741B9"
+   }
+  },
+  "ExportsOutputFnGetAttRawFilingsBucket5C23D682ArnE353C6F0": {
+   "Value": {
+    "Fn::GetAtt": [
+     "RawFilingsBucket5C23D682",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputFnGetAttRawFilingsBucket5C23D682ArnE353C6F0"
+   }
+  },
+  "ExportsOutputFnGetAttStructuredDataBucket5558431FArnFEC50769": {
+   "Value": {
+    "Fn::GetAtt": [
+     "StructuredDataBucket5558431F",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputFnGetAttStructuredDataBucket5558431FArnFEC50769"
+   }
+  },
+  "ExportsOutputFnGetAttDlqArchiveBucketDC112611Arn9DC125CE": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DlqArchiveBucketDC112611",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputFnGetAttDlqArchiveBucketDC112611Arn9DC125CE"
+   }
+  },
+  "ExportsOutputFnGetAttDeduplicationTableAD30DFB7ArnCCBE5AAE": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DeduplicationTableAD30DFB7",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputFnGetAttDeduplicationTableAD30DFB7ArnCCBE5AAE"
+   }
+  },
+  "ExportsOutputFnGetAttDownloadAuditTableFA794AB3ArnA2009B46": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DownloadAuditTableFA794AB3",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputFnGetAttDownloadAuditTableFA794AB3ArnA2009B46"
+   }
+  },
+  "ExportsOutputFnGetAttExtractedContentTable0F0741B9Arn599BE288": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ExtractedContentTable0F0741B9",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputFnGetAttExtractedContentTable0F0741B9Arn599BE288"
+   }
+  },
+  "ExportsOutputRefDeduplicationTableAD30DFB71E677653": {
+   "Value": {
+    "Ref": "DeduplicationTableAD30DFB7"
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputRefDeduplicationTableAD30DFB71E677653"
+   }
+  },
+  "ExportsOutputRefDownloadAuditTableFA794AB3602691BA": {
+   "Value": {
+    "Ref": "DownloadAuditTableFA794AB3"
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputRefDownloadAuditTableFA794AB3602691BA"
+   }
+  },
+  "ExportsOutputRefRawFilingsBucket5C23D6829CBCFAE0": {
+   "Value": {
+    "Ref": "RawFilingsBucket5C23D682"
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputRefRawFilingsBucket5C23D6829CBCFAE0"
+   }
+  },
+  "ExportsOutputRefStructuredDataBucket5558431F59A63EBE": {
+   "Value": {
+    "Ref": "StructuredDataBucket5558431F"
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputRefStructuredDataBucket5558431F59A63EBE"
+   }
+  },
+  "ExportsOutputRefExtractedContentTable0F0741B91A6F9479": {
+   "Value": {
+    "Ref": "ExtractedContentTable0F0741B9"
+   },
+   "Export": {
+    "Name": "EdgarStorageStack:ExportsOutputRefExtractedContentTable0F0741B91A6F9479"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,62 @@
+[package]
+name = "edgar-extractor"
+version = "0.1.0"
+edition = "2021"
+authors = ["Vishal <vab5296@psu.edu>"]
+description = "SEC EDGAR filing extraction service"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# AWS SDK
+aws-config = "1.5"
+aws-sdk-s3 = "1.65"
+aws-sdk-dynamodb = "1.56"
+
+# HTML parsing
+scraper = "0.22"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Parquet support
+parquet = { version = "54", default-features = false, features = ["arrow", "snap"] }
+arrow = { version = "54", default-features = false, features = ["prettyprint"] }
+
+# HTTP client (for downloading from S3 URLs if needed)
+reqwest = { version = "0.12", features = ["json"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Regex for pattern matching
+regex = "1"
+lazy_static = "1"
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# CLI arguments
+clap = { version = "4", features = ["derive"] }
+
+# UUID for unique IDs
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[[bin]]
+name = "edgar-extractor"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

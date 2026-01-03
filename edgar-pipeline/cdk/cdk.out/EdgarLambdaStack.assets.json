@@ -1,0 +1,51 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "daa6e76e94cf867a81bd831a069f7bd1a7ebba6751689cda2b5b35e7076c729e": {
+      "displayName": "RssPollerFunction/Code",
+      "source": {
+        "path": "asset.daa6e76e94cf867a81bd831a069f7bd1a7ebba6751689cda2b5b35e7076c729e.zip",
+        "packaging": "file"
+      },
+      "destinations": {
+        "114594328643-us-east-1-046d83dd": {
+          "bucketName": "cdk-hnb659fds-assets-114594328643-us-east-1",
+          "objectKey": "daa6e76e94cf867a81bd831a069f7bd1a7ebba6751689cda2b5b35e7076c729e.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-file-publishing-role-114594328643-us-east-1"
+        }
+      }
+    },
+    "8cf06269f709254bb3a7fd4f276a6c74e8da71c0270e917f73e2d6311d1f5a16": {
+      "displayName": "DownloaderFunction/Code",
+      "source": {
+        "path": "asset.8cf06269f709254bb3a7fd4f276a6c74e8da71c0270e917f73e2d6311d1f5a16.zip",
+        "packaging": "file"
+      },
+      "destinations": {
+        "114594328643-us-east-1-d738fee3": {
+          "bucketName": "cdk-hnb659fds-assets-114594328643-us-east-1",
+          "objectKey": "8cf06269f709254bb3a7fd4f276a6c74e8da71c0270e917f73e2d6311d1f5a16.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-file-publishing-role-114594328643-us-east-1"
+        }
+      }
+    },
+    "b94cb646749dad42733773f255880517455b8e13770deb10d96b567f3e984a37": {
+      "displayName": "EdgarLambdaStack Template",
+      "source": {
+        "path": "EdgarLambdaStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "114594328643-us-east-1-b042ce65": {
+          "bucketName": "cdk-hnb659fds-assets-114594328643-us-east-1",
+          "objectKey": "b94cb646749dad42733773f255880517455b8e13770deb10d96b567f3e984a37.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-file-publishing-role-114594328643-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

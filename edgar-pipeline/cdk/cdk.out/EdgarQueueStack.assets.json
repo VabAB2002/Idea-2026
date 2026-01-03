@@ -1,0 +1,21 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "6f84d70e4569407b0e310d190b6589e092c10c68782b314b2615eb8b2d9956f2": {
+      "displayName": "EdgarQueueStack Template",
+      "source": {
+        "path": "EdgarQueueStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "114594328643-us-east-1-c88cb5ba": {
+          "bucketName": "cdk-hnb659fds-assets-114594328643-us-east-1",
+          "objectKey": "6f84d70e4569407b0e310d190b6589e092c10c68782b314b2615eb8b2d9956f2.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-file-publishing-role-114594328643-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

@@ -1,0 +1,296 @@
+{
+ "Description": "EDGAR Pipeline - Lambda functions for ingestion",
+ "Resources": {
+  "RssPollerFunctionBD5A2B97": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-114594328643-us-east-1",
+     "S3Key": "daa6e76e94cf867a81bd831a069f7bd1a7ebba6751689cda2b5b35e7076c729e.zip"
+    },
+    "Description": "Polls SEC EDGAR RSS feeds for new filings",
+    "Environment": {
+     "Variables": {
+      "SEC_USER_AGENT": "Vishal vab5296@psu.edu",
+      "DEDUP_TABLE_NAME": {
+       "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefDeduplicationTableAD30DFB71E677653"
+      },
+      "AUDIT_TABLE_NAME": {
+       "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefDownloadAuditTableFA794AB3602691BA"
+      },
+      "PRIORITY_QUEUE_URL": {
+       "Fn::ImportValue": "EdgarQueueStack:ExportsOutputRefPriorityFilingsQueueB8E36C3EBB712DD7"
+      },
+      "STANDARD_QUEUE_URL": {
+       "Fn::ImportValue": "EdgarQueueStack:ExportsOutputRefStandardFilingsQueue48537FD18295F6FE"
+      }
+     }
+    },
+    "FunctionName": "edgar-rss-poller",
+    "Handler": "bootstrap",
+    "MemorySize": 256,
+    "Role": {
+     "Fn::ImportValue": "EdgarIamStack:ExportsOutputFnGetAttLambdaExecutionRoleD5C26073ArnADAF6607"
+    },
+    "Runtime": "provided.al2023",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "Timeout": 120
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarLambdaStack/RssPollerFunction/Resource",
+    "aws:asset:path": "asset.daa6e76e94cf867a81bd831a069f7bd1a7ebba6751689cda2b5b35e7076c729e.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "RssPollerScheduleCCF5526B": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "Description": "Triggers RSS Poller every 5 minutes",
+    "Name": "edgar-rss-poller-schedule",
+    "ScheduleExpression": "rate(5 minutes)",
+    "State": "ENABLED",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "RssPollerFunctionBD5A2B97",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarLambdaStack/RssPollerSchedule/Resource"
+   }
+  },
+  "RssPollerScheduleAllowEventRuleEdgarLambdaStackRssPollerFunction249DBE1EB47B796D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "RssPollerFunctionBD5A2B97",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "RssPollerScheduleCCF5526B",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarLambdaStack/RssPollerSchedule/AllowEventRuleEdgarLambdaStackRssPollerFunction249DBE1E"
+   }
+  },
+  "DownloaderFunction2A0E496C": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-114594328643-us-east-1",
+     "S3Key": "8cf06269f709254bb3a7fd4f276a6c74e8da71c0270e917f73e2d6311d1f5a16.zip"
+    },
+    "Description": "Downloads SEC filings and stores them in S3",
+    "Environment": {
+     "Variables": {
+      "SEC_USER_AGENT": "Vishal vab5296@psu.edu",
+      "DEDUP_TABLE_NAME": {
+       "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefDeduplicationTableAD30DFB71E677653"
+      },
+      "AUDIT_TABLE_NAME": {
+       "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefDownloadAuditTableFA794AB3602691BA"
+      },
+      "RAW_BUCKET_NAME": {
+       "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefRawFilingsBucket5C23D6829CBCFAE0"
+      }
+     }
+    },
+    "FunctionName": "edgar-downloader",
+    "Handler": "bootstrap",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::ImportValue": "EdgarIamStack:ExportsOutputFnGetAttLambdaExecutionRoleD5C26073ArnADAF6607"
+    },
+    "Runtime": "provided.al2023",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "Timeout": 300
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarLambdaStack/DownloaderFunction/Resource",
+    "aws:asset:path": "asset.8cf06269f709254bb3a7fd4f276a6c74e8da71c0270e917f73e2d6311d1f5a16.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "DownloaderFunctionSqsEventSourceEdgarQueueStackPriorityFilingsQueue716BD467480C36F6": {
+   "Type": "AWS::Lambda::EventSourceMapping",
+   "Properties": {
+    "BatchSize": 1,
+    "EventSourceArn": {
+     "Fn::ImportValue": "EdgarQueueStack:ExportsOutputFnGetAttPriorityFilingsQueueB8E36C3EArnFFAE76CF"
+    },
+    "FunctionName": {
+     "Ref": "DownloaderFunction2A0E496C"
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarLambdaStack/DownloaderFunction/SqsEventSource:EdgarQueueStackPriorityFilingsQueue716BD467/Resource"
+   }
+  },
+  "DownloaderFunctionSqsEventSourceEdgarQueueStackStandardFilingsQueue52F7E8D8BDAA9702": {
+   "Type": "AWS::Lambda::EventSourceMapping",
+   "Properties": {
+    "BatchSize": 5,
+    "EventSourceArn": {
+     "Fn::ImportValue": "EdgarQueueStack:ExportsOutputFnGetAttStandardFilingsQueue48537FD1ArnD1CB87B7"
+    },
+    "FunctionName": {
+     "Ref": "DownloaderFunction2A0E496C"
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarLambdaStack/DownloaderFunction/SqsEventSource:EdgarQueueStackStandardFilingsQueue52F7E8D8/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/2WMwQ6CMBBEv8V7WYV+gRi9GQl8AFnKihUohN1KDOHfTdWDiac3M5mZBBKtYbfBmSNTt1FnK1gKQdMqnLlcOuyrGmE5eWfEDk4dru5XZzT1ljm444OcFIOfDJ1xHK1rQuE/XRXrEplJGPYBijWk3rQkKTIpCguGJfcdhYfAdVXvaiHYfI8vXkYvq8qechvcVkMcQxxv7mxtNHkntifIP3wB03KmWuUAAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarLambdaStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "RssPollerArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "RssPollerFunctionBD5A2B97",
+     "Arn"
+    ]
+   }
+  },
+  "DownloaderArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DownloaderFunction2A0E496C",
+     "Arn"
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

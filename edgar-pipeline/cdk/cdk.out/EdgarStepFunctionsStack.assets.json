@@ -1,0 +1,21 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "b204116de01b2df566bf5ffdd733ad827ea88952041a0a3de5dd95f3319a319d": {
+      "displayName": "EdgarStepFunctionsStack Template",
+      "source": {
+        "path": "EdgarStepFunctionsStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "114594328643-us-east-1-9eec0e09": {
+          "bucketName": "cdk-hnb659fds-assets-114594328643-us-east-1",
+          "objectKey": "b204116de01b2df566bf5ffdd733ad827ea88952041a0a3de5dd95f3319a319d.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-file-publishing-role-114594328643-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

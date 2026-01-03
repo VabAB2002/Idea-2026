@@ -1,0 +1,15 @@
+/Users/V-Personal/Desktop/Idea 2026/edgar-pipeline/extractors/rust/target/debug/deps/arrow-eb1b2eca1e0ff4b8.d: /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/lib.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/array/mod.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/compute/mod.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/compute/kernels.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/datatypes/mod.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/error.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/tensor.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/util/mod.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/util/string_writer.rs
+
+/Users/V-Personal/Desktop/Idea 2026/edgar-pipeline/extractors/rust/target/debug/deps/libarrow-eb1b2eca1e0ff4b8.rmeta: /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/lib.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/array/mod.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/compute/mod.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/compute/kernels.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/datatypes/mod.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/error.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/tensor.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/util/mod.rs /Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/util/string_writer.rs
+
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/lib.rs:
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/array/mod.rs:
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/compute/mod.rs:
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/compute/kernels.rs:
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/datatypes/mod.rs:
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/error.rs:
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/tensor.rs:
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/util/mod.rs:
+/Users/V-Personal/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrow-54.3.1/src/util/string_writer.rs:
+
+# env-dep:CARGO_PKG_VERSION=54.3.1

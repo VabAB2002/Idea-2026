@@ -1,0 +1,21 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "186f2aac7b051fceb429759fe5bef84165b9155975b3e817e7d1c3d43d127378": {
+      "displayName": "EdgarDatabaseStack Template",
+      "source": {
+        "path": "EdgarDatabaseStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "114594328643-us-east-1-1e357de4": {
+          "bucketName": "cdk-hnb659fds-assets-114594328643-us-east-1",
+          "objectKey": "186f2aac7b051fceb429759fe5bef84165b9155975b3e817e7d1c3d43d127378.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-file-publishing-role-114594328643-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

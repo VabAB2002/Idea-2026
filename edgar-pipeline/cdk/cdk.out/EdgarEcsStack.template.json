@@ -1,0 +1,1048 @@
+{
+ "Description": "EDGAR Pipeline - ECS Fargate cluster for extraction",
+ "Resources": {
+  "ExtractorRepoDC2E0D85": {
+   "Type": "AWS::ECR::Repository",
+   "Properties": {
+    "EmptyOnDelete": true,
+    "ImageScanningConfiguration": {
+     "ScanOnPush": true
+    },
+    "RepositoryName": "edgar-extractor",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorRepo/Resource"
+   }
+  },
+  "ExtractorVpcB950F514": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarEcsStack/ExtractorVpc"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/Resource"
+   }
+  },
+  "ExtractorVpcPublicSubnet1Subnet04A5495B": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarEcsStack/ExtractorVpc/PublicSubnet1"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ExtractorVpcB950F514"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/PublicSubnet1/Subnet"
+   }
+  },
+  "ExtractorVpcPublicSubnet1RouteTableBB6D2992": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarEcsStack/ExtractorVpc/PublicSubnet1"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ExtractorVpcB950F514"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/PublicSubnet1/RouteTable"
+   }
+  },
+  "ExtractorVpcPublicSubnet1RouteTableAssociation4C7E5A1A": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ExtractorVpcPublicSubnet1RouteTableBB6D2992"
+    },
+    "SubnetId": {
+     "Ref": "ExtractorVpcPublicSubnet1Subnet04A5495B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "ExtractorVpcPublicSubnet1DefaultRoute4D72401D": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "ExtractorVpcIGW51DF4C6E"
+    },
+    "RouteTableId": {
+     "Ref": "ExtractorVpcPublicSubnet1RouteTableBB6D2992"
+    }
+   },
+   "DependsOn": [
+    "ExtractorVpcVPCGWEDC6E94A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "ExtractorVpcPublicSubnet2Subnet7C1F3E20": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarEcsStack/ExtractorVpc/PublicSubnet2"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ExtractorVpcB950F514"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/PublicSubnet2/Subnet"
+   }
+  },
+  "ExtractorVpcPublicSubnet2RouteTableF670682F": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarEcsStack/ExtractorVpc/PublicSubnet2"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ExtractorVpcB950F514"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/PublicSubnet2/RouteTable"
+   }
+  },
+  "ExtractorVpcPublicSubnet2RouteTableAssociation600D5553": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ExtractorVpcPublicSubnet2RouteTableF670682F"
+    },
+    "SubnetId": {
+     "Ref": "ExtractorVpcPublicSubnet2Subnet7C1F3E20"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "ExtractorVpcPublicSubnet2DefaultRoute8B04249B": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "ExtractorVpcIGW51DF4C6E"
+    },
+    "RouteTableId": {
+     "Ref": "ExtractorVpcPublicSubnet2RouteTableF670682F"
+    }
+   },
+   "DependsOn": [
+    "ExtractorVpcVPCGWEDC6E94A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "ExtractorVpcIGW51DF4C6E": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarEcsStack/ExtractorVpc"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/IGW"
+   }
+  },
+  "ExtractorVpcVPCGWEDC6E94A": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "ExtractorVpcIGW51DF4C6E"
+    },
+    "VpcId": {
+     "Ref": "ExtractorVpcB950F514"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorVpc/VPCGW"
+   }
+  },
+  "ExtractorClusterFDED0168": {
+   "Type": "AWS::ECS::Cluster",
+   "Properties": {
+    "ClusterName": "edgar-extraction-cluster",
+    "ClusterSettings": [
+     {
+      "Name": "containerInsights",
+      "Value": "enabled"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorCluster/Resource"
+   }
+  },
+  "ExtractorLogsB1DF279A": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/ecs/edgar-extractor",
+    "RetentionInDays": 30,
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorLogs/Resource"
+   }
+  },
+  "EcsExecutionRoleFD93B7A2": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "Execution role for EDGAR extraction ECS tasks",
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+       ]
+      ]
+     }
+    ],
+    "RoleName": "edgar-ecs-extractor-execution-role",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/EcsExecutionRole/Resource"
+   }
+  },
+  "EcsExecutionRoleDefaultPolicy9114F99B": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:BatchGetImage"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "ExtractorRepoDC2E0D85",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": "ecr:GetAuthorizationToken",
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "ExtractorLogsB1DF279A",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "EcsExecutionRoleDefaultPolicy9114F99B",
+    "Roles": [
+     {
+      "Ref": "EcsExecutionRoleFD93B7A2"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/EcsExecutionRole/DefaultPolicy/Resource"
+   }
+  },
+  "EcsTaskRole8DFA0181": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "Task role for EDGAR extraction ECS tasks",
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/CloudWatchLogsFullAccess"
+       ]
+      ]
+     }
+    ],
+    "RoleName": "edgar-ecs-extractor-task-role",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/EcsTaskRole/Resource"
+   }
+  },
+  "EcsTaskRoleDefaultPolicy50882C77": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetObject*",
+        "s3:GetBucket*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttRawFilingsBucket5C23D682ArnE353C6F0"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttRawFilingsBucket5C23D682ArnE353C6F0"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:GetObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:DeleteObject*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging",
+        "s3:Abort*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttStructuredDataBucket5558431FArnFEC50769"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttStructuredDataBucket5558431FArnFEC50769"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttDeduplicationTableAD30DFB7ArnCCBE5AAE"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttDeduplicationTableAD30DFB7ArnCCBE5AAE"
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttDeduplicationTableAD30DFB7ArnCCBE5AAE"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttDeduplicationTableAD30DFB7ArnCCBE5AAE"
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttExtractedContentTable0F0741B9Arn599BE288"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttExtractedContentTable0F0741B9Arn599BE288"
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttExtractedContentTable0F0741B9Arn599BE288"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "EdgarStorageStack:ExportsOutputFnGetAttExtractedContentTable0F0741B9Arn599BE288"
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "EcsTaskRoleDefaultPolicy50882C77",
+    "Roles": [
+     {
+      "Ref": "EcsTaskRole8DFA0181"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/EcsTaskRole/DefaultPolicy/Resource"
+   }
+  },
+  "ExtractorTask0053BF1E": {
+   "Type": "AWS::ECS::TaskDefinition",
+   "Properties": {
+    "ContainerDefinitions": [
+     {
+      "Environment": [
+       {
+        "Name": "RAW_BUCKET_NAME",
+        "Value": {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefRawFilingsBucket5C23D6829CBCFAE0"
+        }
+       },
+       {
+        "Name": "STRUCTURED_BUCKET_NAME",
+        "Value": {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefStructuredDataBucket5558431F59A63EBE"
+        }
+       },
+       {
+        "Name": "CONTENT_TABLE_NAME",
+        "Value": {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefExtractedContentTable0F0741B91A6F9479"
+        }
+       },
+       {
+        "Name": "DEDUP_TABLE_NAME",
+        "Value": {
+         "Fn::ImportValue": "EdgarStorageStack:ExportsOutputRefDeduplicationTableAD30DFB71E677653"
+        }
+       },
+       {
+        "Name": "RUST_LOG",
+        "Value": "info"
+       }
+      ],
+      "Essential": true,
+      "Image": {
+       "Fn::Join": [
+        "",
+        [
+         {
+          "Fn::Select": [
+           4,
+           {
+            "Fn::Split": [
+             ":",
+             {
+              "Fn::GetAtt": [
+               "ExtractorRepoDC2E0D85",
+               "Arn"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         ".dkr.ecr.",
+         {
+          "Fn::Select": [
+           3,
+           {
+            "Fn::Split": [
+             ":",
+             {
+              "Fn::GetAtt": [
+               "ExtractorRepoDC2E0D85",
+               "Arn"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         ".",
+         {
+          "Ref": "AWS::URLSuffix"
+         },
+         "/",
+         {
+          "Ref": "ExtractorRepoDC2E0D85"
+         },
+         ":latest"
+        ]
+       ]
+      },
+      "LogConfiguration": {
+       "LogDriver": "awslogs",
+       "Options": {
+        "awslogs-group": {
+         "Ref": "ExtractorLogsB1DF279A"
+        },
+        "awslogs-stream-prefix": "extractor",
+        "awslogs-region": "us-east-1"
+       }
+      },
+      "Name": "edgar-extractor"
+     }
+    ],
+    "Cpu": "512",
+    "ExecutionRoleArn": {
+     "Fn::GetAtt": [
+      "EcsExecutionRoleFD93B7A2",
+      "Arn"
+     ]
+    },
+    "Family": "edgar-extractor",
+    "Memory": "1024",
+    "NetworkMode": "awsvpc",
+    "RequiresCompatibilities": [
+     "FARGATE"
+    ],
+    "RuntimePlatform": {
+     "CpuArchitecture": "ARM64",
+     "OperatingSystemFamily": "LINUX"
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "TaskRoleArn": {
+     "Fn::GetAtt": [
+      "EcsTaskRole8DFA0181",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorTask/Resource"
+   }
+  },
+  "ExtractorSecurityGroup9BE56C66": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for EDGAR extractor tasks",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ExtractorVpcB950F514"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/ExtractorSecurityGroup/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/12P0WqEMBBFv2XfY1r1CxZLl0KhomVfS0xnd6fGjCQTRIL/XtR1LX2aO2cG7r2ZzPJcPh/U4BP93SYGGxlrVroVavBfEbSTsYKePDK5URQXu2+TAJ3JeO71zM9lIcrQGNR1aCzwzHZVUWD4VI2Bne/s6D1pVIxkH8+zeLMMzgKfFMOgxrvNfTsyK33rwLKoQQeHPJ4chX4x+AvmnF7GwgTP4ObzJl+Vu6o5g29f4IIWtwT/CVlWaMHtbBKGrl7Gd7o+XDc9CVSdjBWtbZdZkkG9NFjVNIkKPAWnl5+PwH3gSZQj38g+5TJNZZoefjxi4oJl7EBW6/wFEo4e3LQBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarEcsStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "EcrRepoUri": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      {
+       "Fn::Select": [
+        4,
+        {
+         "Fn::Split": [
+          ":",
+          {
+           "Fn::GetAtt": [
+            "ExtractorRepoDC2E0D85",
+            "Arn"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      ".dkr.ecr.",
+      {
+       "Fn::Select": [
+        3,
+        {
+         "Fn::Split": [
+          ":",
+          {
+           "Fn::GetAtt": [
+            "ExtractorRepoDC2E0D85",
+            "Arn"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      ".",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ExtractorRepoDC2E0D85"
+      }
+     ]
+    ]
+   }
+  },
+  "ClusterArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ExtractorClusterFDED0168",
+     "Arn"
+    ]
+   }
+  },
+  "TaskDefinitionArn": {
+   "Value": {
+    "Ref": "ExtractorTask0053BF1E"
+   }
+  },
+  "VpcId": {
+   "Value": {
+    "Ref": "ExtractorVpcB950F514"
+   }
+  },
+  "ExportsOutputRefExtractorTask0053BF1EE38F4C2D": {
+   "Value": {
+    "Ref": "ExtractorTask0053BF1E"
+   },
+   "Export": {
+    "Name": "EdgarEcsStack:ExportsOutputRefExtractorTask0053BF1EE38F4C2D"
+   }
+  },
+  "ExportsOutputFnGetAttEcsTaskRole8DFA0181Arn43EC6E0B": {
+   "Value": {
+    "Fn::GetAtt": [
+     "EcsTaskRole8DFA0181",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarEcsStack:ExportsOutputFnGetAttEcsTaskRole8DFA0181Arn43EC6E0B"
+   }
+  },
+  "ExportsOutputFnGetAttEcsExecutionRoleFD93B7A2ArnB52661F4": {
+   "Value": {
+    "Fn::GetAtt": [
+     "EcsExecutionRoleFD93B7A2",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarEcsStack:ExportsOutputFnGetAttEcsExecutionRoleFD93B7A2ArnB52661F4"
+   }
+  },
+  "ExportsOutputFnGetAttExtractorClusterFDED0168ArnCB37CB09": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ExtractorClusterFDED0168",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarEcsStack:ExportsOutputFnGetAttExtractorClusterFDED0168ArnCB37CB09"
+   }
+  },
+  "ExportsOutputRefExtractorVpcPublicSubnet1Subnet04A5495BDFEBC821": {
+   "Value": {
+    "Ref": "ExtractorVpcPublicSubnet1Subnet04A5495B"
+   },
+   "Export": {
+    "Name": "EdgarEcsStack:ExportsOutputRefExtractorVpcPublicSubnet1Subnet04A5495BDFEBC821"
+   }
+  },
+  "ExportsOutputRefExtractorVpcPublicSubnet2Subnet7C1F3E2043C2394F": {
+   "Value": {
+    "Ref": "ExtractorVpcPublicSubnet2Subnet7C1F3E20"
+   },
+   "Export": {
+    "Name": "EdgarEcsStack:ExportsOutputRefExtractorVpcPublicSubnet2Subnet7C1F3E2043C2394F"
+   }
+  },
+  "ExportsOutputFnGetAttExtractorSecurityGroup9BE56C66GroupId681E3580": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ExtractorSecurityGroup9BE56C66",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "EdgarEcsStack:ExportsOutputFnGetAttExtractorSecurityGroup9BE56C66GroupId681E3580"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

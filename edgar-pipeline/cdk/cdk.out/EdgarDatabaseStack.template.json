@@ -1,0 +1,715 @@
+{
+ "Description": "EDGAR Pipeline - RDS PostgreSQL metadata database",
+ "Resources": {
+  "EdgarVpc32EE8954": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "edgar-pipeline-vpc"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/Resource"
+   }
+  },
+  "EdgarVpcpublicSubnet1Subnet1D32E234": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarDatabaseStack/EdgarVpc/publicSubnet1"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/publicSubnet1/Subnet"
+   }
+  },
+  "EdgarVpcpublicSubnet1RouteTable00A3FADC": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarDatabaseStack/EdgarVpc/publicSubnet1"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/publicSubnet1/RouteTable"
+   }
+  },
+  "EdgarVpcpublicSubnet1RouteTableAssociation19A943D9": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EdgarVpcpublicSubnet1RouteTable00A3FADC"
+    },
+    "SubnetId": {
+     "Ref": "EdgarVpcpublicSubnet1Subnet1D32E234"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/publicSubnet1/RouteTableAssociation"
+   }
+  },
+  "EdgarVpcpublicSubnet1DefaultRoute475AB19B": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "EdgarVpcIGW6AD37497"
+    },
+    "RouteTableId": {
+     "Ref": "EdgarVpcpublicSubnet1RouteTable00A3FADC"
+    }
+   },
+   "DependsOn": [
+    "EdgarVpcVPCGW7BA580B3"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/publicSubnet1/DefaultRoute"
+   }
+  },
+  "EdgarVpcpublicSubnet2Subnet79EFCAEE": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarDatabaseStack/EdgarVpc/publicSubnet2"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/publicSubnet2/Subnet"
+   }
+  },
+  "EdgarVpcpublicSubnet2RouteTable8A689DCF": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarDatabaseStack/EdgarVpc/publicSubnet2"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/publicSubnet2/RouteTable"
+   }
+  },
+  "EdgarVpcpublicSubnet2RouteTableAssociation4E8B4DD3": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EdgarVpcpublicSubnet2RouteTable8A689DCF"
+    },
+    "SubnetId": {
+     "Ref": "EdgarVpcpublicSubnet2Subnet79EFCAEE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/publicSubnet2/RouteTableAssociation"
+   }
+  },
+  "EdgarVpcpublicSubnet2DefaultRouteEDF5EAD4": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "EdgarVpcIGW6AD37497"
+    },
+    "RouteTableId": {
+     "Ref": "EdgarVpcpublicSubnet2RouteTable8A689DCF"
+    }
+   },
+   "DependsOn": [
+    "EdgarVpcVPCGW7BA580B3"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/publicSubnet2/DefaultRoute"
+   }
+  },
+  "EdgarVpcisolatedSubnet1SubnetFF1417FD": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "isolated"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet1"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet1/Subnet"
+   }
+  },
+  "EdgarVpcisolatedSubnet1RouteTable0B7FF94C": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet1"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet1/RouteTable"
+   }
+  },
+  "EdgarVpcisolatedSubnet1RouteTableAssociation881DEBA4": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EdgarVpcisolatedSubnet1RouteTable0B7FF94C"
+    },
+    "SubnetId": {
+     "Ref": "EdgarVpcisolatedSubnet1SubnetFF1417FD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet1/RouteTableAssociation"
+   }
+  },
+  "EdgarVpcisolatedSubnet2SubnetE0746E69": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "isolated"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet2"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet2/Subnet"
+   }
+  },
+  "EdgarVpcisolatedSubnet2RouteTable3E966CC1": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet2"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet2/RouteTable"
+   }
+  },
+  "EdgarVpcisolatedSubnet2RouteTableAssociation8DE33AB5": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EdgarVpcisolatedSubnet2RouteTable3E966CC1"
+    },
+    "SubnetId": {
+     "Ref": "EdgarVpcisolatedSubnet2SubnetE0746E69"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/isolatedSubnet2/RouteTableAssociation"
+   }
+  },
+  "EdgarVpcIGW6AD37497": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Name",
+      "Value": "edgar-pipeline-vpc"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/IGW"
+   }
+  },
+  "EdgarVpcVPCGW7BA580B3": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "EdgarVpcIGW6AD37497"
+    },
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/EdgarVpc/VPCGW"
+   }
+  },
+  "DatabaseSecurityGroup7319C0F6": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for EDGAR PostgreSQL database",
+    "GroupName": "edgar-db-sg",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": {
+       "Fn::GetAtt": [
+        "EdgarVpc32EE8954",
+        "CidrBlock"
+       ]
+      },
+      "Description": "PostgreSQL access from VPC",
+      "FromPort": 5432,
+      "IpProtocol": "tcp",
+      "ToPort": 5432
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EdgarVpc32EE8954"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/DatabaseSecurityGroup/Resource"
+   }
+  },
+  "MetadataDatabaseSubnetGroup6F7D44AB": {
+   "Type": "AWS::RDS::DBSubnetGroup",
+   "Properties": {
+    "DBSubnetGroupDescription": "Subnet group for MetadataDatabase database",
+    "SubnetIds": [
+     {
+      "Ref": "EdgarVpcisolatedSubnet1SubnetFF1417FD"
+     },
+     {
+      "Ref": "EdgarVpcisolatedSubnet2SubnetE0746E69"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/MetadataDatabase/SubnetGroup/Default"
+   }
+  },
+  "EdgarDatabaseStackMetadataDatabaseSecret40DA51963fdaad7efa858a3daf9490cf0a702aeb": {
+   "Type": "AWS::SecretsManager::Secret",
+   "Properties": {
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Generated by the CDK for stack: ",
+       {
+        "Ref": "AWS::StackName"
+       }
+      ]
+     ]
+    },
+    "GenerateSecretString": {
+     "ExcludeCharacters": " %+~`#$&*()|[]{}:;<>?!'/@\"\\",
+     "GenerateStringKey": "password",
+     "PasswordLength": 30,
+     "SecretStringTemplate": "{\"username\":\"edgar_admin\"}"
+    },
+    "Name": "edgar-pipeline/db-credentials",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/MetadataDatabase/Secret/Resource"
+   }
+  },
+  "MetadataDatabaseSecretAttachment80E29DCA": {
+   "Type": "AWS::SecretsManager::SecretTargetAttachment",
+   "Properties": {
+    "SecretId": {
+     "Ref": "EdgarDatabaseStackMetadataDatabaseSecret40DA51963fdaad7efa858a3daf9490cf0a702aeb"
+    },
+    "TargetId": {
+     "Ref": "MetadataDatabase7587B6E1"
+    },
+    "TargetType": "AWS::RDS::DBInstance"
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/MetadataDatabase/Secret/Attachment/Resource"
+   }
+  },
+  "MetadataDatabase7587B6E1": {
+   "Type": "AWS::RDS::DBInstance",
+   "Properties": {
+    "AllocatedStorage": "20",
+    "BackupRetentionPeriod": 7,
+    "CopyTagsToSnapshot": true,
+    "DBInstanceClass": "db.t3.micro",
+    "DBInstanceIdentifier": "edgar-metadata-db",
+    "DBName": "edgar_db",
+    "DBSubnetGroupName": {
+     "Ref": "MetadataDatabaseSubnetGroup6F7D44AB"
+    },
+    "DeleteAutomatedBackups": true,
+    "DeletionProtection": false,
+    "Engine": "postgres",
+    "EngineVersion": "15",
+    "MasterUserPassword": {
+     "Fn::Join": [
+      "",
+      [
+       "{{resolve:secretsmanager:",
+       {
+        "Ref": "EdgarDatabaseStackMetadataDatabaseSecret40DA51963fdaad7efa858a3daf9490cf0a702aeb"
+       },
+       ":SecretString:password::}}"
+      ]
+     ]
+    },
+    "MasterUsername": "edgar_admin",
+    "MaxAllocatedStorage": 20,
+    "MultiAZ": false,
+    "PubliclyAccessible": false,
+    "StorageType": "gp2",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "cdk"
+     },
+     {
+      "Key": "Project",
+      "Value": "edgar-pipeline"
+     }
+    ],
+    "VPCSecurityGroups": [
+     {
+      "Fn::GetAtt": [
+       "DatabaseSecurityGroup7319C0F6",
+       "GroupId"
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Snapshot",
+   "DeletionPolicy": "Snapshot",
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/MetadataDatabase/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/12QwW6DMAyGn6X3kA14grZIVU9DUPU6OanXpoUExc4QQrz7VGgB7WT782//lhOZpKn83EBLkb48osoo2ZcM+iGgpe8edSL7c6PF/see873Ig6qMLoOyyE+2ZIULjCdQFS58YVsipw2wcXYWi9ybX2Bcdhwto7fIB2BsoXuZvqotM+hbjZZFiTp4w93Bu9CMdmswCH8h2WfAoIDwaInBahSTzzyT7dbgrS5R++mYbPeeHASNlGqwcEUv+8nyKZzCCfwVeXXhLPjfGQZRILng9finr8BN4EHkHd+c/UhlHMs43tzJmMgHy6ZGWUzxD/dzLhOrAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "EdgarDatabaseStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "VpcId": {
+   "Value": {
+    "Ref": "EdgarVpc32EE8954"
+   }
+  },
+  "DatabaseEndpoint": {
+   "Value": {
+    "Fn::GetAtt": [
+     "MetadataDatabase7587B6E1",
+     "Endpoint.Address"
+    ]
+   }
+  },
+  "DatabasePort": {
+   "Value": {
+    "Fn::GetAtt": [
+     "MetadataDatabase7587B6E1",
+     "Endpoint.Port"
+    ]
+   }
+  },
+  "DatabaseSecretArn": {
+   "Value": {
+    "Ref": "MetadataDatabaseSecretAttachment80E29DCA"
+   }
+  },
+  "DatabaseName": {
+   "Value": "edgar_db"
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

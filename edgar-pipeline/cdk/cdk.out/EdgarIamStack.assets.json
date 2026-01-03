@@ -1,0 +1,21 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "09db79cb0af7d01fb0033346c3cdbdbfd613e98eedea078adcde3c8ebc3e2a3b": {
+      "displayName": "EdgarIamStack Template",
+      "source": {
+        "path": "EdgarIamStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "114594328643-us-east-1-af921561": {
+          "bucketName": "cdk-hnb659fds-assets-114594328643-us-east-1",
+          "objectKey": "09db79cb0af7d01fb0033346c3cdbdbfd613e98eedea078adcde3c8ebc3e2a3b.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::114594328643:role/cdk-hnb659fds-file-publishing-role-114594328643-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
